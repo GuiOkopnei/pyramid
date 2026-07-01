@@ -1,356 +1,1622 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pirâmides Etárias — Regiões dos EUA</title>
-<style>
-  :root{
-    --paper:#F2EDE2;
-    --paper-dark:#E8E0D0;
-    --ink:#1C2333;
-    --ink-soft:#5B6478;
-    --male:#3D4F82;
-    --male-soft:#A9B3CE;
-    --female:#B8743A;
-    --female-soft:#E3C09D;
-    --rule:#C9BFA8;
-    --accent:#9C3B34;
-    --serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
-    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-    --mono: ui-monospace, SFMono-Regular, 'Courier New', monospace;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--sans);
-    padding:32px 20px 60px;
-  }
-  .wrap{max-width:880px;margin:0 auto;}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pirâmides Etárias — Regiões dos EUA</title>
+    <style>
+      :root {
+        --paper: #f2ede2;
+        --paper-dark: #e8e0d0;
+        --ink: #1c2333;
+        --ink-soft: #5b6478;
+        --male: #3d4f82;
+        --male-soft: #a9b3ce;
+        --female: #b8743a;
+        --female-soft: #e3c09d;
+        --rule: #c9bfa8;
+        --accent: #9c3b34;
+        --serif:
+          Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman",
+          serif;
+        --sans:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+          sans-serif;
+        --mono: ui-monospace, SFMono-Regular, "Courier New", monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        padding: 32px 20px 60px;
+      }
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+      }
 
-  header{
-    border-bottom:2px solid var(--ink);
-    padding-bottom:18px;
-    margin-bottom:28px;
-  }
-  .eyebrow{
-    font-family:var(--mono);
-    font-size:11px;
-    letter-spacing:.12em;
-    text-transform:uppercase;
-    color:var(--accent);
-    margin-bottom:8px;
-  }
-  h1{
-    font-family:var(--serif);
-    font-weight:400;
-    font-size:clamp(28px,5vw,42px);
-    margin:0 0 6px;
-    line-height:1.05;
-    letter-spacing:-0.01em;
-  }
-  .sub{
-    font-size:14px;
-    color:var(--ink-soft);
-    max-width:520px;
-    line-height:1.5;
-  }
+      header {
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 18px;
+        margin-bottom: 28px;
+      }
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      h1 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(28px, 5vw, 42px);
+        margin: 0 0 6px;
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+      }
+      .sub {
+        font-size: 14px;
+        color: var(--ink-soft);
+        max-width: 520px;
+        line-height: 1.5;
+      }
 
-  .controls{
-    display:flex;
-    flex-wrap:wrap;
-    gap:24px;
-    margin-bottom:30px;
-  }
-  .control-group{flex:1;min-width:220px;}
-  .control-label{
-    font-family:var(--mono);
-    font-size:10px;
-    letter-spacing:.1em;
-    text-transform:uppercase;
-    color:var(--ink-soft);
-    margin-bottom:8px;
-    display:block;
-  }
-  .seg{
-    display:flex;
-    flex-wrap:wrap;
-    gap:0;
-    border:1.5px solid var(--ink);
-  }
-  .seg button{
-    flex:1;
-    appearance:none;
-    border:none;
-    background:transparent;
-    border-right:1.5px solid var(--ink);
-    padding:9px 10px;
-    font-family:var(--sans);
-    font-size:13px;
-    font-weight:600;
-    color:var(--ink);
-    cursor:pointer;
-    transition:background .15s, color .15s;
-    white-space:nowrap;
-  }
-  .seg button:last-child{border-right:none;}
-  .seg button:hover{background:var(--paper-dark);}
-  .seg button.active{
-    background:var(--ink);
-    color:var(--paper);
-  }
-  .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin-bottom: 30px;
+      }
+      .control-group {
+        flex: 1;
+        min-width: 220px;
+      }
+      .control-label {
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 8px;
+        display: block;
+      }
+      .seg {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0;
+        border: 1.5px solid var(--ink);
+      }
+      .seg button {
+        flex: 1;
+        appearance: none;
+        border: none;
+        background: transparent;
+        border-right: 1.5px solid var(--ink);
+        padding: 9px 10px;
+        font-family: var(--sans);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          color 0.15s;
+        white-space: nowrap;
+      }
+      .seg button:last-child {
+        border-right: none;
+      }
+      .seg button:hover {
+        background: var(--paper-dark);
+      }
+      .seg button.active {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      .seg button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+      }
 
-  .stage{
-    background:var(--paper);
-    border:1.5px solid var(--ink);
-    padding:8px 8px 4px;
-  }
-  .stage-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    padding:14px 18px 6px;
-    border-bottom:1px solid var(--rule);
-  }
-  .stage-title{
-    font-family:var(--serif);
-    font-size:20px;
-  }
-  .stage-pop{
-    font-family:var(--mono);
-    font-size:13px;
-    color:var(--ink-soft);
-  }
-  .stage-pop b{color:var(--ink);}
+      .stage {
+        background: var(--paper);
+        border: 1.5px solid var(--ink);
+        padding: 8px 8px 4px;
+      }
+      .stage-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 14px 18px 6px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .stage-title {
+        font-family: var(--serif);
+        font-size: 20px;
+      }
+      .stage-pop {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--ink-soft);
+      }
+      .stage-pop b {
+        color: var(--ink);
+      }
 
-  svg{display:block;width:100%;height:auto;}
-  .axis-label{font-family:var(--mono);font-size:10px;fill:var(--ink-soft);}
-  .age-label{font-family:var(--mono);font-size:10.5px;fill:var(--ink);}
-  .bar-male{fill:var(--male);}
-  .bar-female{fill:var(--female);}
-  .bar-male:hover, .bar-female:hover{opacity:.78;}
-  .grid-line{stroke:var(--rule);stroke-width:1;}
-  .axis-zero{stroke:var(--ink);stroke-width:1.5;}
-  .sex-tag{font-family:var(--serif);font-size:17px;font-weight:700;}
-  .sex-tag.m{fill:var(--male);}
-  .sex-tag.f{fill:var(--female);}
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .axis-label {
+        font-family: var(--mono);
+        font-size: 10px;
+        fill: var(--ink-soft);
+      }
+      .age-label {
+        font-family: var(--sans);
+        font-weight: 700;
+        font-size: 12px;
+        fill: #0b0e16;
+      }
+      .bar-male {
+        fill: var(--male);
+      }
+      .bar-female {
+        fill: var(--female);
+      }
+      .bar-male:hover,
+      .bar-female:hover {
+        opacity: 0.78;
+      }
+      .grid-line {
+        stroke: var(--rule);
+        stroke-width: 1;
+      }
+      .axis-zero {
+        stroke: var(--ink);
+        stroke-width: 1.5;
+      }
+      .sex-tag {
+        font-family: var(--serif);
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .sex-tag.m {
+        fill: var(--male);
+      }
+      .sex-tag.f {
+        fill: var(--female);
+      }
 
-  .legend-foot{
-    display:flex;
-    justify-content:space-between;
-    padding:12px 18px 16px;
-    font-family:var(--mono);
-    font-size:10.5px;
-    color:var(--ink-soft);
-    border-top:1px solid var(--rule);
-  }
+      .legend-foot {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 18px 16px;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--ink-soft);
+        border-top: 1px solid var(--rule);
+      }
 
-  .footnote{
-    margin-top:18px;
-    font-size:11.5px;
-    color:var(--ink-soft);
-    line-height:1.6;
-    font-family:var(--mono);
-  }
+      .footnote {
+        margin-top: 18px;
+        font-size: 11.5px;
+        color: var(--ink-soft);
+        line-height: 1.6;
+        font-family: var(--mono);
+      }
 
-  .tooltip{
-    position:absolute;
-    pointer-events:none;
-    background:var(--ink);
-    color:var(--paper);
-    font-family:var(--mono);
-    font-size:11px;
-    padding:5px 8px;
-    border-radius:2px;
-    opacity:0;
-    transition:opacity .1s;
-    white-space:nowrap;
-    z-index:5;
-  }
+      .tooltip {
+        position: absolute;
+        pointer-events: none;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--mono);
+        font-size: 11px;
+        padding: 5px 8px;
+        border-radius: 2px;
+        opacity: 0;
+        transition: opacity 0.1s;
+        white-space: nowrap;
+        z-index: 5;
+      }
 
-  @media (max-width:560px){
-    .control-group{min-width:100%;}
-    .seg button{padding:8px 6px;font-size:11.5px;}
-  }
-</style>
-</head>
-<body>
-<div class="wrap">
+      @media (max-width: 560px) {
+        .control-group {
+          min-width: 100%;
+        }
+        .seg button {
+          padding: 8px 6px;
+          font-size: 11.5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="eyebrow">
+          U.S. Census Bureau · American Community Survey
+        </div>
+        <h1>A forma da população americana</h1>
+        <div class="sub">
+          Pirâmides etárias por sexo, agregadas em quatro macrorregiões
+          customizadas dos Estados Unidos, comparando três pontos no tempo.
+        </div>
+      </header>
 
-  <header>
-    <div class="eyebrow">U.S. Census Bureau · American Community Survey</div>
-    <h1>A forma da população americana</h1>
-    <div class="sub">Pirâmides etárias por sexo, agregadas em quatro macrorregiões customizadas dos Estados Unidos, comparando três pontos no tempo.</div>
-  </header>
+      <div class="controls">
+        <div class="control-group">
+          <span class="control-label">Região</span>
+          <div class="seg" id="regionSeg"></div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">Período</span>
+          <div class="seg" id="yearSeg"></div>
+        </div>
+      </div>
 
-  <div class="controls">
-    <div class="control-group">
-      <span class="control-label">Região</span>
-      <div class="seg" id="regionSeg"></div>
+      <div class="stage">
+        <div class="stage-head">
+          <div class="stage-title" id="stageTitle">South · 2024</div>
+          <div class="stage-pop">população total <b id="stagePop">—</b></div>
+        </div>
+        <div style="position: relative">
+          <svg
+            id="pyramid"
+            viewBox="0 0 760 590"
+            preserveAspectRatio="xMidYMid meet"
+          ></svg>
+          <div class="tooltip" id="tooltip"></div>
+        </div>
+        <div class="legend-foot">
+          <span id="regionStates">—</span>
+          <span id="sourceLabel">—</span>
+        </div>
+      </div>
+
+      <div class="footnote">
+        Fonte: U.S. Census Bureau, tabela B01001 (Sexo por Idade). 2010 e 2024 =
+        estimativas de 1 ano (ACS 1-Year); 2020 = estimativa de 5 anos (ACS
+        5-Year, média 2016–2020, devido à interrupção da coleta de 1 ano na
+        pandemia). Faixas etárias recombinadas em intervalos de 5 anos a partir
+        das categorias originais do Census. Regiões agrupadas manualmente, não
+        correspondem às regiões oficiais do Census Bureau.
+      </div>
+
+      <header style="margin-top: 48px">
+        <div class="eyebrow">
+          U.S. Census Bureau · ACS Selected Population Tables
+        </div>
+        <h1 style="font-size: clamp(24px, 4vw, 34px)">População por raça</h1>
+        <div class="sub">
+          Distribuição racial por região dos EUA, comparando 2010 e 2021.
+        </div>
+      </header>
+
+      <div class="controls">
+        <div class="control-group">
+          <span class="control-label">Região</span>
+          <div class="seg" id="raceRegionSeg"></div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">Período</span>
+          <div class="seg" id="raceYearSeg"></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-head">
+          <div class="stage-title" id="raceStageTitle">Meio-Oeste · 2021</div>
+          <div class="stage-pop">
+            população total <b id="raceStagePop">—</b>
+          </div>
+        </div>
+        <div style="position: relative">
+          <svg
+            id="raceChart"
+            viewBox="0 0 760 420"
+            preserveAspectRatio="xMidYMid meet"
+          ></svg>
+          <div class="tooltip" id="raceTooltip"></div>
+        </div>
+        <div class="legend-foot">
+          <span
+            >Categorias "alone" (uma raça declarada), sem sobreposição entre
+            grupos</span
+          >
+          <span></span>
+        </div>
+      </div>
+
+      <div class="footnote">
+        Fonte: U.S. Census Bureau, ACS 5-Year Selected Population Detailed
+        Tables, tabela B01001 (Sexo por Idade) filtrada por raça. Categorias
+        "alone" (declaração de raça única); pessoas de duas ou mais raças e a
+        categoria "Hispanic or Latino" (que é uma origem étnica, não uma raça,
+        no Census) não estão incluídas nesta visualização.
+      </div>
+
+      <header style="margin-top: 48px">
+        <div class="eyebrow">
+          United Nations · World Population Prospects 2024
+        </div>
+        <h1 style="font-size: clamp(24px, 4vw, 34px)">Guatemala e Venezuela</h1>
+        <div class="sub">
+          Pirâmides etárias nacionais, para comparação com as regiões dos
+          Estados Unidos.
+        </div>
+      </header>
+
+      <div class="controls">
+        <div class="control-group">
+          <span class="control-label">País</span>
+          <div class="seg" id="countrySeg"></div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">Período</span>
+          <div class="seg" id="intlYearSeg"></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-head">
+          <div class="stage-title" id="intlStageTitle">Guatemala · 2025</div>
+          <div class="stage-pop">
+            população total <b id="intlStagePop">—</b>
+          </div>
+        </div>
+        <div style="position: relative">
+          <svg
+            id="intlPyramid"
+            viewBox="0 0 760 590"
+            preserveAspectRatio="xMidYMid meet"
+          ></svg>
+          <div class="tooltip" id="intlTooltip"></div>
+        </div>
+        <div class="legend-foot">
+          <span id="intlSourceLabel"
+            >UN World Population Prospects 2024 Revision</span
+          >
+          <span></span>
+        </div>
+      </div>
+
+      <div class="footnote">
+        Fonte: United Nations, Department of Economic and Social Affairs,
+        Population Division (2024). World Population Prospects 2024. Valores por
+        faixa etária e sexo estimados a partir dos gráficos oficiais publicados
+        em populationpyramids.org, calibrados pela população total exata de cada
+        ano (divergência de calibração inferior a 0,01%). Faixas 85-89, 90-94,
+        95-99 e 100+ agregadas em "85+" para manter consistência visual com as
+        pirâmides dos EUA.
+      </div>
     </div>
-    <div class="control-group">
-      <span class="control-label">Período</span>
-      <div class="seg" id="yearSeg"></div>
-    </div>
-  </div>
 
-  <div class="stage">
-    <div class="stage-head">
-      <div class="stage-title" id="stageTitle">South · 2024</div>
-      <div class="stage-pop">população total <b id="stagePop">—</b></div>
-    </div>
-    <div style="position:relative;">
-      <svg id="pyramid" viewBox="0 0 760 590" preserveAspectRatio="xMidYMid meet"></svg>
-      <div class="tooltip" id="tooltip"></div>
-    </div>
-    <div class="legend-foot">
-      <span id="regionStates">—</span>
-      <span id="sourceLabel">—</span>
-    </div>
-  </div>
+    <script>
+      const DATA = {
+        Midwest: {
+          2010: {
+            male: {
+              "0-4": 2206357,
+              "5-9": 2248873,
+              "10-14": 2338220,
+              "15-19": 2459631,
+              "20-24": 2329531,
+              "25-29": 2210284,
+              "30-34": 2103694,
+              "35-39": 2076486,
+              "40-44": 2201502,
+              "45-49": 2449191,
+              "50-54": 2478115,
+              "55-59": 2178012,
+              "60-64": 1796007,
+              "65-69": 1264627,
+              "70-74": 946745,
+              "75-79": 709444,
+              "80-84": 537972,
+              "85+": 413892,
+            },
+            female: {
+              "0-4": 2105248,
+              "5-9": 2166782,
+              "10-14": 2207483,
+              "15-19": 2349912,
+              "20-24": 2245191,
+              "25-29": 2186421,
+              "30-34": 2084114,
+              "35-39": 2068843,
+              "40-44": 2232380,
+              "45-49": 2488873,
+              "50-54": 2537764,
+              "55-59": 2268442,
+              "60-64": 1904574,
+              "65-69": 1423501,
+              "70-74": 1114907,
+              "75-79": 921455,
+              "80-84": 800994,
+              "85+": 920381,
+            },
+          },
+          2020: {
+            male: {
+              "0-4": 2106956,
+              "5-9": 2158959,
+              "10-14": 2262943,
+              "15-19": 2297896,
+              "20-24": 2364337,
+              "25-29": 2361706,
+              "30-34": 2230068,
+              "35-39": 2179438,
+              "40-44": 2010774,
+              "45-49": 2079349,
+              "50-54": 2163951,
+              "55-59": 2317729,
+              "60-64": 2155673,
+              "65-69": 1778880,
+              "70-74": 1287052,
+              "75-79": 850620,
+              "80-84": 544360,
+              "85+": 521568,
+            },
+            female: {
+              "0-4": 2009698,
+              "5-9": 2061159,
+              "10-14": 2165629,
+              "15-19": 2191946,
+              "20-24": 2263172,
+              "25-29": 2273452,
+              "30-34": 2183565,
+              "35-39": 2161385,
+              "40-44": 2008901,
+              "45-49": 2094939,
+              "50-54": 2203942,
+              "55-59": 2415857,
+              "60-64": 2284243,
+              "65-69": 1944905,
+              "70-74": 1479639,
+              "75-79": 1061377,
+              "80-84": 763440,
+              "85+": 980218,
+            },
+          },
+          2024: {
+            male: {
+              "0-4": 1931944,
+              "5-9": 2124893,
+              "10-14": 2264609,
+              "15-19": 2372356,
+              "20-24": 2375294,
+              "25-29": 2282005,
+              "30-34": 2374789,
+              "35-39": 2322139,
+              "40-44": 2250967,
+              "45-49": 2047171,
+              "50-54": 2045511,
+              "55-59": 2016821,
+              "60-64": 2261275,
+              "65-69": 1994330,
+              "70-74": 1640872,
+              "75-79": 1108350,
+              "80-84": 642930,
+              "85+": 503967,
+            },
+            female: {
+              "0-4": 1844281,
+              "5-9": 2030780,
+              "10-14": 2133703,
+              "15-19": 2258806,
+              "20-24": 2250594,
+              "25-29": 2209766,
+              "30-34": 2321520,
+              "35-39": 2262176,
+              "40-44": 2218721,
+              "45-49": 2011725,
+              "50-54": 2036319,
+              "55-59": 2027930,
+              "60-64": 2361109,
+              "65-69": 2149771,
+              "70-74": 1840409,
+              "75-79": 1327356,
+              "80-84": 873606,
+              "85+": 877790,
+            },
+          },
+        },
+        Northeast: {
+          2010: {
+            male: {
+              "0-4": 1857049,
+              "5-9": 1905775,
+              "10-14": 2027652,
+              "15-19": 2228780,
+              "20-24": 2174180,
+              "25-29": 2018990,
+              "30-34": 1898958,
+              "35-39": 1929336,
+              "40-44": 2143295,
+              "45-49": 2333393,
+              "50-54": 2298859,
+              "55-59": 1988001,
+              "60-64": 1683921,
+              "65-69": 1195210,
+              "70-74": 853276,
+              "75-79": 663112,
+              "80-84": 510557,
+              "85+": 411242,
+            },
+            female: {
+              "0-4": 1774598,
+              "5-9": 1864798,
+              "10-14": 1900933,
+              "15-19": 2133935,
+              "20-24": 2110182,
+              "25-29": 2037765,
+              "30-34": 1953617,
+              "35-39": 1986290,
+              "40-44": 2250434,
+              "45-49": 2450177,
+              "50-54": 2425021,
+              "55-59": 2127240,
+              "60-64": 1875129,
+              "65-69": 1372950,
+              "70-74": 1061965,
+              "75-79": 892212,
+              "80-84": 800524,
+              "85+": 907431,
+            },
+          },
+          2020: {
+            male: {
+              "0-4": 1806595,
+              "5-9": 1803284,
+              "10-14": 1932163,
+              "15-19": 2021679,
+              "20-24": 2075876,
+              "25-29": 2224028,
+              "30-34": 2132613,
+              "35-39": 1964489,
+              "40-44": 1851618,
+              "45-49": 1970589,
+              "50-54": 2110212,
+              "55-59": 2176338,
+              "60-64": 1990876,
+              "65-69": 1614701,
+              "70-74": 1208091,
+              "75-79": 797892,
+              "80-84": 512673,
+              "85+": 513171,
+            },
+            female: {
+              "0-4": 1725175,
+              "5-9": 1738583,
+              "10-14": 1836866,
+              "15-19": 1953259,
+              "20-24": 2033968,
+              "25-29": 2166488,
+              "30-34": 2118675,
+              "35-39": 2013303,
+              "40-44": 1898477,
+              "45-49": 2061690,
+              "50-54": 2230870,
+              "55-59": 2323894,
+              "60-64": 2170864,
+              "65-69": 1833543,
+              "70-74": 1439753,
+              "75-79": 1030855,
+              "80-84": 745235,
+              "85+": 993828,
+            },
+          },
+          2024: {
+            male: {
+              "0-4": 1712716,
+              "5-9": 1802702,
+              "10-14": 1967028,
+              "15-19": 2079429,
+              "20-24": 2089123,
+              "25-29": 2089092,
+              "30-34": 2255500,
+              "35-39": 2211016,
+              "40-44": 2113976,
+              "45-49": 1890140,
+              "50-54": 1955200,
+              "55-59": 2016112,
+              "60-64": 2157066,
+              "65-69": 1877887,
+              "70-74": 1505369,
+              "75-79": 1059666,
+              "80-84": 642912,
+              "85+": 499582,
+            },
+            female: {
+              "0-4": 1643732,
+              "5-9": 1734726,
+              "10-14": 1867448,
+              "15-19": 2034020,
+              "20-24": 2026196,
+              "25-29": 2094238,
+              "30-34": 2236718,
+              "35-39": 2217604,
+              "40-44": 2097287,
+              "45-49": 1929368,
+              "50-54": 2008466,
+              "55-59": 2121810,
+              "60-64": 2288881,
+              "65-69": 2071823,
+              "70-74": 1734561,
+              "75-79": 1339254,
+              "80-84": 881466,
+              "85+": 895958,
+            },
+          },
+        },
+        "Pacific West": {
+          2010: {
+            male: {
+              "0-4": 2236506,
+              "5-9": 2209985,
+              "10-14": 2246848,
+              "15-19": 2401620,
+              "20-24": 2401283,
+              "25-29": 2375430,
+              "30-34": 2243235,
+              "35-39": 2177179,
+              "40-44": 2200765,
+              "45-49": 2253016,
+              "50-54": 2194084,
+              "55-59": 1899144,
+              "60-64": 1634799,
+              "65-69": 1111195,
+              "70-74": 801818,
+              "75-79": 586468,
+              "80-84": 422908,
+              "85+": 359856,
+            },
+            female: {
+              "0-4": 2123093,
+              "5-9": 2136698,
+              "10-14": 2110835,
+              "15-19": 2245494,
+              "20-24": 2225671,
+              "25-29": 2255195,
+              "30-34": 2166544,
+              "35-39": 2157997,
+              "40-44": 2127644,
+              "45-49": 2263356,
+              "50-54": 2234925,
+              "55-59": 1993816,
+              "60-64": 1721927,
+              "65-69": 1239361,
+              "70-74": 907708,
+              "75-79": 723241,
+              "80-84": 602511,
+              "85+": 675257,
+            },
+          },
+          2020: {
+            male: {
+              "0-4": 2154492,
+              "5-9": 2195862,
+              "10-14": 2308609,
+              "15-19": 2243281,
+              "20-24": 2401415,
+              "25-29": 2728619,
+              "30-34": 2595658,
+              "35-39": 2415047,
+              "40-44": 2202850,
+              "45-49": 2172032,
+              "50-54": 2114029,
+              "55-59": 2119336,
+              "60-64": 1948342,
+              "65-69": 1625713,
+              "70-74": 1198846,
+              "75-79": 776727,
+              "80-84": 492740,
+              "85+": 475291,
+            },
+            female: {
+              "0-4": 2052785,
+              "5-9": 2104170,
+              "10-14": 2195429,
+              "15-19": 2139348,
+              "20-24": 2234873,
+              "25-29": 2543374,
+              "30-34": 2448507,
+              "35-39": 2328757,
+              "40-44": 2166300,
+              "45-49": 2155361,
+              "50-54": 2120034,
+              "55-59": 2194019,
+              "60-64": 2077570,
+              "65-69": 1793682,
+              "70-74": 1366660,
+              "75-79": 924794,
+              "80-84": 643620,
+              "85+": 797592,
+            },
+          },
+          2024: {
+            male: {
+              "0-4": 1901692,
+              "5-9": 2080007,
+              "10-14": 2283580,
+              "15-19": 2391521,
+              "20-24": 2374857,
+              "25-29": 2495244,
+              "30-34": 2745899,
+              "35-39": 2630893,
+              "40-44": 2526800,
+              "45-49": 2185883,
+              "50-54": 2126830,
+              "55-59": 1992150,
+              "60-64": 2068054,
+              "65-69": 1786729,
+              "70-74": 1503412,
+              "75-79": 1059570,
+              "80-84": 608243,
+              "85+": 492297,
+            },
+            female: {
+              "0-4": 1816258,
+              "5-9": 1982161,
+              "10-14": 2156102,
+              "15-19": 2240240,
+              "20-24": 2225271,
+              "25-29": 2376310,
+              "30-34": 2603383,
+              "35-39": 2477105,
+              "40-44": 2398805,
+              "45-49": 2136608,
+              "50-54": 2091537,
+              "55-59": 2000387,
+              "60-64": 2116270,
+              "65-69": 1948648,
+              "70-74": 1678445,
+              "75-79": 1257534,
+              "80-84": 792313,
+              "85+": 752099,
+            },
+          },
+        },
+        South: {
+          2010: {
+            male: {
+              "0-4": 3978450,
+              "5-9": 3978069,
+              "10-14": 4070480,
+              "15-19": 4241983,
+              "20-24": 4153305,
+              "25-29": 3902807,
+              "30-34": 3739653,
+              "35-39": 3852523,
+              "40-44": 3873010,
+              "45-49": 4115247,
+              "50-54": 3940508,
+              "55-59": 3447516,
+              "60-64": 3066207,
+              "65-69": 2287808,
+              "70-74": 1678466,
+              "75-79": 1209633,
+              "80-84": 835630,
+              "85+": 606118,
+            },
+            female: {
+              "0-4": 3819781,
+              "5-9": 3853211,
+              "10-14": 3841921,
+              "15-19": 4000140,
+              "20-24": 3962644,
+              "25-29": 3894904,
+              "30-34": 3774150,
+              "35-39": 3914865,
+              "40-44": 3918375,
+              "45-49": 4235262,
+              "50-54": 4155865,
+              "55-59": 3747583,
+              "60-64": 3365352,
+              "65-69": 2578597,
+              "70-74": 1978391,
+              "75-79": 1544271,
+              "80-84": 1236878,
+              "85+": 1255586,
+            },
+          },
+          2020: {
+            male: {
+              "0-4": 3960927,
+              "5-9": 4014994,
+              "10-14": 4279047,
+              "15-19": 4236928,
+              "20-24": 4314594,
+              "25-29": 4497666,
+              "30-34": 4227612,
+              "35-39": 4069233,
+              "40-44": 3879291,
+              "45-49": 3933391,
+              "50-54": 3913209,
+              "55-59": 3951330,
+              "60-64": 3628408,
+              "65-69": 3116233,
+              "70-74": 2412505,
+              "75-79": 1651794,
+              "80-84": 1005154,
+              "85+": 845041,
+            },
+            female: {
+              "0-4": 3788651,
+              "5-9": 3866959,
+              "10-14": 4096781,
+              "15-19": 4053755,
+              "20-24": 4079443,
+              "25-29": 4383697,
+              "30-34": 4205539,
+              "35-39": 4152524,
+              "40-44": 3938293,
+              "45-49": 4063843,
+              "50-54": 4077448,
+              "55-59": 4250929,
+              "60-64": 4025699,
+              "65-69": 3565940,
+              "70-74": 2832376,
+              "75-79": 2004331,
+              "80-84": 1362228,
+              "85+": 1483837,
+            },
+          },
+          2024: {
+            male: {
+              "0-4": 3805009,
+              "5-9": 4096500,
+              "10-14": 4444406,
+              "15-19": 4642535,
+              "20-24": 4524497,
+              "25-29": 4411169,
+              "30-34": 4636720,
+              "35-39": 4540942,
+              "40-44": 4507703,
+              "45-49": 3999452,
+              "50-54": 4041032,
+              "55-59": 3785085,
+              "60-64": 4069656,
+              "65-69": 3517858,
+              "70-74": 2895649,
+              "75-79": 2169113,
+              "80-84": 1267712,
+              "85+": 868843,
+            },
+            female: {
+              "0-4": 3669917,
+              "5-9": 3914129,
+              "10-14": 4198157,
+              "15-19": 4392697,
+              "20-24": 4315477,
+              "25-29": 4292631,
+              "30-34": 4622105,
+              "35-39": 4530251,
+              "40-44": 4530006,
+              "45-49": 4108079,
+              "50-54": 4135013,
+              "55-59": 3965561,
+              "60-64": 4374757,
+              "65-69": 3982809,
+              "70-74": 3405669,
+              "75-79": 2624447,
+              "80-84": 1632106,
+              "85+": 1443254,
+            },
+          },
+        },
+      };
 
-  <div class="footnote">
-    Fonte: U.S. Census Bureau, tabela B01001 (Sexo por Idade). 2010 e 2024 = estimativas de 1 ano (ACS 1-Year); 2020 = estimativa de 5 anos (ACS 5-Year, média 2016–2020, devido à interrupção da coleta de 1 ano na pandemia). Faixas etárias recombinadas em intervalos de 5 anos a partir das categorias originais do Census. Regiões agrupadas manualmente, não correspondem às regiões oficiais do Census Bureau.
-  </div>
+      const REGION_STATES = {
+        Midwest:
+          "Dakota do Norte, Dakota do Sul, Nebraska, Kansas, Minnesota, Iowa, Missouri, Wisconsin, Illinois, Indiana, Michigan, Ohio",
+        "Pacific West":
+          "Washington, Oregon, Califórnia, Alasca, Havaí, Idaho, Montana, Wyoming, Nevada, Utah, Colorado",
+        South:
+          "Texas, Oklahoma, Arkansas, Louisiana, Mississippi, Alabama, Tennessee, Kentucky, Geórgia, Flórida, Carolina do Sul, Carolina do Norte, Virgínia, West Virginia, Novo México, Arizona",
+        Northeast:
+          "Maine, New Hampshire, Vermont, Massachusetts, Rhode Island, Connecticut, Nova York, Nova Jersey, Pensilvânia, Delaware, Maryland",
+      };
 
-</div>
+      const SOURCE_LABEL = {
+        2010: "ACS 1-Year 2010",
+        2020: "ACS 5-Year 2020 (méd. 2016–2020)",
+        2024: "ACS 1-Year 2024",
+      };
 
-<script>
-const DATA = {"Midwest": {"2010": {"male": {"0-4": 2206357, "5-9": 2248873, "10-14": 2338220, "15-19": 2459631, "20-24": 2329531, "25-29": 2210284, "30-34": 2103694, "35-39": 2076486, "40-44": 2201502, "45-49": 2449191, "50-54": 2478115, "55-59": 2178012, "60-64": 1796007, "65-69": 1264627, "70-74": 946745, "75-79": 709444, "80-84": 537972, "85+": 413892}, "female": {"0-4": 2105248, "5-9": 2166782, "10-14": 2207483, "15-19": 2349912, "20-24": 2245191, "25-29": 2186421, "30-34": 2084114, "35-39": 2068843, "40-44": 2232380, "45-49": 2488873, "50-54": 2537764, "55-59": 2268442, "60-64": 1904574, "65-69": 1423501, "70-74": 1114907, "75-79": 921455, "80-84": 800994, "85+": 920381}}, "2020": {"male": {"0-4": 2106956, "5-9": 2158959, "10-14": 2262943, "15-19": 2297896, "20-24": 2364337, "25-29": 2361706, "30-34": 2230068, "35-39": 2179438, "40-44": 2010774, "45-49": 2079349, "50-54": 2163951, "55-59": 2317729, "60-64": 2155673, "65-69": 1778880, "70-74": 1287052, "75-79": 850620, "80-84": 544360, "85+": 521568}, "female": {"0-4": 2009698, "5-9": 2061159, "10-14": 2165629, "15-19": 2191946, "20-24": 2263172, "25-29": 2273452, "30-34": 2183565, "35-39": 2161385, "40-44": 2008901, "45-49": 2094939, "50-54": 2203942, "55-59": 2415857, "60-64": 2284243, "65-69": 1944905, "70-74": 1479639, "75-79": 1061377, "80-84": 763440, "85+": 980218}}, "2024": {"male": {"0-4": 1931944, "5-9": 2124893, "10-14": 2264609, "15-19": 2372356, "20-24": 2375294, "25-29": 2282005, "30-34": 2374789, "35-39": 2322139, "40-44": 2250967, "45-49": 2047171, "50-54": 2045511, "55-59": 2016821, "60-64": 2261275, "65-69": 1994330, "70-74": 1640872, "75-79": 1108350, "80-84": 642930, "85+": 503967}, "female": {"0-4": 1844281, "5-9": 2030780, "10-14": 2133703, "15-19": 2258806, "20-24": 2250594, "25-29": 2209766, "30-34": 2321520, "35-39": 2262176, "40-44": 2218721, "45-49": 2011725, "50-54": 2036319, "55-59": 2027930, "60-64": 2361109, "65-69": 2149771, "70-74": 1840409, "75-79": 1327356, "80-84": 873606, "85+": 877790}}}, "Northeast": {"2010": {"male": {"0-4": 1857049, "5-9": 1905775, "10-14": 2027652, "15-19": 2228780, "20-24": 2174180, "25-29": 2018990, "30-34": 1898958, "35-39": 1929336, "40-44": 2143295, "45-49": 2333393, "50-54": 2298859, "55-59": 1988001, "60-64": 1683921, "65-69": 1195210, "70-74": 853276, "75-79": 663112, "80-84": 510557, "85+": 411242}, "female": {"0-4": 1774598, "5-9": 1864798, "10-14": 1900933, "15-19": 2133935, "20-24": 2110182, "25-29": 2037765, "30-34": 1953617, "35-39": 1986290, "40-44": 2250434, "45-49": 2450177, "50-54": 2425021, "55-59": 2127240, "60-64": 1875129, "65-69": 1372950, "70-74": 1061965, "75-79": 892212, "80-84": 800524, "85+": 907431}}, "2020": {"male": {"0-4": 1806595, "5-9": 1803284, "10-14": 1932163, "15-19": 2021679, "20-24": 2075876, "25-29": 2224028, "30-34": 2132613, "35-39": 1964489, "40-44": 1851618, "45-49": 1970589, "50-54": 2110212, "55-59": 2176338, "60-64": 1990876, "65-69": 1614701, "70-74": 1208091, "75-79": 797892, "80-84": 512673, "85+": 513171}, "female": {"0-4": 1725175, "5-9": 1738583, "10-14": 1836866, "15-19": 1953259, "20-24": 2033968, "25-29": 2166488, "30-34": 2118675, "35-39": 2013303, "40-44": 1898477, "45-49": 2061690, "50-54": 2230870, "55-59": 2323894, "60-64": 2170864, "65-69": 1833543, "70-74": 1439753, "75-79": 1030855, "80-84": 745235, "85+": 993828}}, "2024": {"male": {"0-4": 1712716, "5-9": 1802702, "10-14": 1967028, "15-19": 2079429, "20-24": 2089123, "25-29": 2089092, "30-34": 2255500, "35-39": 2211016, "40-44": 2113976, "45-49": 1890140, "50-54": 1955200, "55-59": 2016112, "60-64": 2157066, "65-69": 1877887, "70-74": 1505369, "75-79": 1059666, "80-84": 642912, "85+": 499582}, "female": {"0-4": 1643732, "5-9": 1734726, "10-14": 1867448, "15-19": 2034020, "20-24": 2026196, "25-29": 2094238, "30-34": 2236718, "35-39": 2217604, "40-44": 2097287, "45-49": 1929368, "50-54": 2008466, "55-59": 2121810, "60-64": 2288881, "65-69": 2071823, "70-74": 1734561, "75-79": 1339254, "80-84": 881466, "85+": 895958}}}, "Pacific West": {"2010": {"male": {"0-4": 2236506, "5-9": 2209985, "10-14": 2246848, "15-19": 2401620, "20-24": 2401283, "25-29": 2375430, "30-34": 2243235, "35-39": 2177179, "40-44": 2200765, "45-49": 2253016, "50-54": 2194084, "55-59": 1899144, "60-64": 1634799, "65-69": 1111195, "70-74": 801818, "75-79": 586468, "80-84": 422908, "85+": 359856}, "female": {"0-4": 2123093, "5-9": 2136698, "10-14": 2110835, "15-19": 2245494, "20-24": 2225671, "25-29": 2255195, "30-34": 2166544, "35-39": 2157997, "40-44": 2127644, "45-49": 2263356, "50-54": 2234925, "55-59": 1993816, "60-64": 1721927, "65-69": 1239361, "70-74": 907708, "75-79": 723241, "80-84": 602511, "85+": 675257}}, "2020": {"male": {"0-4": 2154492, "5-9": 2195862, "10-14": 2308609, "15-19": 2243281, "20-24": 2401415, "25-29": 2728619, "30-34": 2595658, "35-39": 2415047, "40-44": 2202850, "45-49": 2172032, "50-54": 2114029, "55-59": 2119336, "60-64": 1948342, "65-69": 1625713, "70-74": 1198846, "75-79": 776727, "80-84": 492740, "85+": 475291}, "female": {"0-4": 2052785, "5-9": 2104170, "10-14": 2195429, "15-19": 2139348, "20-24": 2234873, "25-29": 2543374, "30-34": 2448507, "35-39": 2328757, "40-44": 2166300, "45-49": 2155361, "50-54": 2120034, "55-59": 2194019, "60-64": 2077570, "65-69": 1793682, "70-74": 1366660, "75-79": 924794, "80-84": 643620, "85+": 797592}}, "2024": {"male": {"0-4": 1901692, "5-9": 2080007, "10-14": 2283580, "15-19": 2391521, "20-24": 2374857, "25-29": 2495244, "30-34": 2745899, "35-39": 2630893, "40-44": 2526800, "45-49": 2185883, "50-54": 2126830, "55-59": 1992150, "60-64": 2068054, "65-69": 1786729, "70-74": 1503412, "75-79": 1059570, "80-84": 608243, "85+": 492297}, "female": {"0-4": 1816258, "5-9": 1982161, "10-14": 2156102, "15-19": 2240240, "20-24": 2225271, "25-29": 2376310, "30-34": 2603383, "35-39": 2477105, "40-44": 2398805, "45-49": 2136608, "50-54": 2091537, "55-59": 2000387, "60-64": 2116270, "65-69": 1948648, "70-74": 1678445, "75-79": 1257534, "80-84": 792313, "85+": 752099}}}, "South": {"2010": {"male": {"0-4": 3978450, "5-9": 3978069, "10-14": 4070480, "15-19": 4241983, "20-24": 4153305, "25-29": 3902807, "30-34": 3739653, "35-39": 3852523, "40-44": 3873010, "45-49": 4115247, "50-54": 3940508, "55-59": 3447516, "60-64": 3066207, "65-69": 2287808, "70-74": 1678466, "75-79": 1209633, "80-84": 835630, "85+": 606118}, "female": {"0-4": 3819781, "5-9": 3853211, "10-14": 3841921, "15-19": 4000140, "20-24": 3962644, "25-29": 3894904, "30-34": 3774150, "35-39": 3914865, "40-44": 3918375, "45-49": 4235262, "50-54": 4155865, "55-59": 3747583, "60-64": 3365352, "65-69": 2578597, "70-74": 1978391, "75-79": 1544271, "80-84": 1236878, "85+": 1255586}}, "2020": {"male": {"0-4": 3960927, "5-9": 4014994, "10-14": 4279047, "15-19": 4236928, "20-24": 4314594, "25-29": 4497666, "30-34": 4227612, "35-39": 4069233, "40-44": 3879291, "45-49": 3933391, "50-54": 3913209, "55-59": 3951330, "60-64": 3628408, "65-69": 3116233, "70-74": 2412505, "75-79": 1651794, "80-84": 1005154, "85+": 845041}, "female": {"0-4": 3788651, "5-9": 3866959, "10-14": 4096781, "15-19": 4053755, "20-24": 4079443, "25-29": 4383697, "30-34": 4205539, "35-39": 4152524, "40-44": 3938293, "45-49": 4063843, "50-54": 4077448, "55-59": 4250929, "60-64": 4025699, "65-69": 3565940, "70-74": 2832376, "75-79": 2004331, "80-84": 1362228, "85+": 1483837}}, "2024": {"male": {"0-4": 3805009, "5-9": 4096500, "10-14": 4444406, "15-19": 4642535, "20-24": 4524497, "25-29": 4411169, "30-34": 4636720, "35-39": 4540942, "40-44": 4507703, "45-49": 3999452, "50-54": 4041032, "55-59": 3785085, "60-64": 4069656, "65-69": 3517858, "70-74": 2895649, "75-79": 2169113, "80-84": 1267712, "85+": 868843}, "female": {"0-4": 3669917, "5-9": 3914129, "10-14": 4198157, "15-19": 4392697, "20-24": 4315477, "25-29": 4292631, "30-34": 4622105, "35-39": 4530251, "40-44": 4530006, "45-49": 4108079, "50-54": 4135013, "55-59": 3965561, "60-64": 4374757, "65-69": 3982809, "70-74": 3405669, "75-79": 2624447, "80-84": 1632106, "85+": 1443254}}}};
+      const AGE_ORDER = [
+        "0-4",
+        "5-9",
+        "10-14",
+        "15-19",
+        "20-24",
+        "25-29",
+        "30-34",
+        "35-39",
+        "40-44",
+        "45-49",
+        "50-54",
+        "55-59",
+        "60-64",
+        "65-69",
+        "70-74",
+        "75-79",
+        "80-84",
+        "85+",
+      ];
 
-const REGION_STATES = {
-  "Midwest": "Dakota do Norte, Dakota do Sul, Nebraska, Kansas, Minnesota, Iowa, Missouri, Wisconsin, Illinois, Indiana, Michigan, Ohio",
-  "Pacific West": "Washington, Oregon, Califórnia, Alasca, Havaí, Idaho, Montana, Wyoming, Nevada, Utah, Colorado",
-  "South": "Texas, Oklahoma, Arkansas, Louisiana, Mississippi, Alabama, Tennessee, Kentucky, Geórgia, Flórida, Carolina do Sul, Carolina do Norte, Virgínia, West Virginia, Novo México, Arizona",
-  "Northeast": "Maine, New Hampshire, Vermont, Massachusetts, Rhode Island, Connecticut, Nova York, Nova Jersey, Pensilvânia, Delaware, Maryland"
-};
+      const REGIONS = ["Midwest", "South", "Pacific West", "Northeast"];
+      const REGION_LABEL_PT = {
+        South: "Sul",
+        Midwest: "Meio-Oeste",
+        "Pacific West": "Oeste do Pacífico",
+        Northeast: "Nordeste",
+      };
+      const YEARS = ["2010", "2020", "2024"];
 
-const SOURCE_LABEL = {
-  "2010": "ACS 1-Year 2010",
-  "2020": "ACS 5-Year 2020 (méd. 2016–2020)",
-  "2024": "ACS 1-Year 2024"
-};
+      let state = { region: "Midwest", year: "2024" };
 
-const AGE_ORDER = ["0-4","5-9","10-14","15-19","20-24","25-29","30-34","35-39","40-44",
-                    "45-49","50-54","55-59","60-64","65-69","70-74","75-79","80-84","85+"];
+      function buildSeg(containerId, items, current, onPick, labelMap) {
+        const el = document.getElementById(containerId);
+        el.innerHTML = "";
+        items.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.textContent = labelMap ? labelMap[item] : item;
+          if (item === current) btn.classList.add("active");
+          btn.addEventListener("click", () => onPick(item));
+          el.appendChild(btn);
+        });
+      }
 
-const REGIONS = ["South","Midwest","Pacific West","Northeast"];
-const REGION_LABEL_PT = {
-  "South": "Sul",
-  "Midwest": "Meio-Oeste",
-  "Pacific West": "Oeste do Pacífico",
-  "Northeast": "Nordeste"
-};
-const YEARS = ["2010","2020","2024"];
+      function fmt(n) {
+        return n.toLocaleString("pt-BR");
+      }
 
-let state = { region: "South", year: "2024" };
+      function render() {
+        buildSeg(
+          "regionSeg",
+          REGIONS,
+          state.region,
+          (r) => {
+            state.region = r;
+            render();
+          },
+          REGION_LABEL_PT,
+        );
+        buildSeg("yearSeg", YEARS, state.year, (y) => {
+          state.year = y;
+          render();
+        });
 
-function buildSeg(containerId, items, current, onPick, labelMap){
-  const el = document.getElementById(containerId);
-  el.innerHTML = "";
-  items.forEach(item=>{
-    const btn = document.createElement("button");
-    btn.textContent = labelMap ? labelMap[item] : item;
-    if(item === current) btn.classList.add("active");
-    btn.addEventListener("click", ()=> onPick(item));
-    el.appendChild(btn);
-  });
-}
+        const d = DATA[state.region][state.year];
+        const male = AGE_ORDER.map((a) => d.male[a] || 0);
+        const female = AGE_ORDER.map((a) => d.female[a] || 0);
+        const maxVal = Math.max(...male, ...female);
+        const total =
+          male.reduce((a, b) => a + b, 0) + female.reduce((a, b) => a + b, 0);
 
-function fmt(n){ return n.toLocaleString('pt-BR'); }
+        document.getElementById("stageTitle").textContent =
+          REGION_LABEL_PT[state.region] + " · " + state.year;
+        document.getElementById("stagePop").textContent = fmt(total);
+        document.getElementById("regionStates").textContent =
+          REGION_STATES[state.region];
+        document.getElementById("sourceLabel").textContent =
+          SOURCE_LABEL[state.year];
 
-function render(){
-  buildSeg("regionSeg", REGIONS, state.region, (r)=>{ state.region = r; render(); }, REGION_LABEL_PT);
-  buildSeg("yearSeg", YEARS, state.year, (y)=>{ state.year = y; render(); });
+        drawPyramid(male, female, maxVal);
+      }
 
-  const d = DATA[state.region][state.year];
-  const male = AGE_ORDER.map(a => d.male[a] || 0);
-  const female = AGE_ORDER.map(a => d.female[a] || 0);
-  const maxVal = Math.max(...male, ...female);
-  const total = male.reduce((a,b)=>a+b,0) + female.reduce((a,b)=>a+b,0);
+      function drawPyramid(male, female, maxVal, svgId, tooltipId) {
+        svgId = svgId || "pyramid";
+        tooltipId = tooltipId || "tooltip";
+        const svg = document.getElementById(svgId);
+        const tooltip = document.getElementById(tooltipId);
+        const W = 760,
+          H = 590;
+        const midX = W / 2;
+        const barAreaHalf = 280;
+        const top = 78,
+          bottom = H - 30;
+        const rowH = (bottom - top) / AGE_ORDER.length;
+        const barH = rowH * 0.72;
 
-  document.getElementById("stageTitle").textContent = REGION_LABEL_PT[state.region] + " · " + state.year;
-  document.getElementById("stagePop").textContent = fmt(total);
-  document.getElementById("regionStates").textContent = REGION_STATES[state.region];
-  document.getElementById("sourceLabel").textContent = SOURCE_LABEL[state.year];
+        const niceMax = niceCeil(maxVal);
 
-  drawPyramid(male, female, maxVal);
-}
+        let svgParts = [];
 
-function drawPyramid(male, female, maxVal){
-  const svg = document.getElementById("pyramid");
-  const tooltip = document.getElementById("tooltip");
-  const W = 760, H = 590;
-  const midX = W/2;
-  const barAreaHalf = 290;
-  const top = 78, bottom = H - 30;
-  const rowH = (bottom - top) / AGE_ORDER.length;
-  const barH = rowH * 0.72;
+        // sex labels (own row, well above everything else)
+        svgParts.push(
+          `<text class="sex-tag m" x="${midX - barAreaHalf}" y="24" text-anchor="start">MASCULINO</text>`,
+        );
+        svgParts.push(
+          `<text class="sex-tag f" x="${midX + barAreaHalf}" y="24" text-anchor="end">FEMININO</text>`,
+        );
 
-  const niceMax = niceCeil(maxVal);
+        // grid lines (vertical, every 25%) + their own label row, separated from sex tags
+        [0.25, 0.5, 0.75, 1].forEach((frac) => {
+          [1, -1].forEach((dir) => {
+            const x = midX + dir * barAreaHalf * frac;
+            svgParts.push(
+              `<line class="grid-line" x1="${x}" y1="${top - 10}" x2="${x}" y2="${bottom + 4}" />`,
+            );
+            svgParts.push(
+              `<text class="axis-label" x="${x}" y="${top - 22}" text-anchor="middle">${fmt(Math.round(niceMax * frac))}</text>`,
+            );
+          });
+        });
 
-  let svgParts = [];
+        // bars
+        AGE_ORDER.forEach((age, i) => {
+          const y = top + i * rowH + (rowH - barH) / 2;
+          const mLen = (male[i] / niceMax) * barAreaHalf;
+          const fLen = (female[i] / niceMax) * barAreaHalf;
 
-  // sex labels (own row, well above everything else)
-  svgParts.push(`<text class="sex-tag m" x="${midX - barAreaHalf}" y="24" text-anchor="start">MASCULINO</text>`);
-  svgParts.push(`<text class="sex-tag f" x="${midX + barAreaHalf}" y="24" text-anchor="end">FEMININO</text>`);
-
-  // grid lines (vertical, every 25%) + their own label row, separated from sex tags
-  [0.25,0.5,0.75,1].forEach(frac=>{
-    [1,-1].forEach(dir=>{
-      const x = midX + dir * barAreaHalf * frac;
-      svgParts.push(`<line class="grid-line" x1="${x}" y1="${top-10}" x2="${x}" y2="${bottom+4}" />`);
-      svgParts.push(`<text class="axis-label" x="${x}" y="${top-22}" text-anchor="middle">${fmt(Math.round(niceMax*frac))}</text>`);
-    });
-  });
-
-  // bars
-  AGE_ORDER.forEach((age,i)=>{
-    const y = top + i*rowH + (rowH-barH)/2;
-    const mLen = (male[i]/niceMax) * barAreaHalf;
-    const fLen = (female[i]/niceMax) * barAreaHalf;
-
-    svgParts.push(`<rect class="bar-male" data-age="${age}" data-sex="Masculino" data-val="${male[i]}"
+          svgParts.push(`<rect class="bar-male" data-age="${age}" data-sex="Masculino" data-val="${male[i]}"
       x="${midX - mLen}" y="${y}" width="${mLen}" height="${barH}" rx="1.5"/>`);
-    svgParts.push(`<rect class="bar-female" data-age="${age}" data-sex="Feminino" data-val="${female[i]}"
+          svgParts.push(`<rect class="bar-female" data-age="${age}" data-sex="Feminino" data-val="${female[i]}"
       x="${midX}" y="${y}" width="${fLen}" height="${barH}" rx="1.5"/>`);
 
-    svgParts.push(`<text class="age-label" x="${midX}" y="${y + barH/2 + 3.5}" text-anchor="middle">${age}</text>`);
-  });
+          svgParts.push(
+            `<text class="age-label" x="${midX}" y="${y + barH / 2 + 3.5}" text-anchor="middle">${age}</text>`,
+          );
+        });
 
-  // zero axis
-  svgParts.push(`<line class="axis-zero" x1="${midX}" y1="${top-8}" x2="${midX}" y2="${bottom+4}" />`);
+        // zero axis
+        svgParts.push(
+          `<line class="axis-zero" x1="${midX}" y1="${top - 8}" x2="${midX}" y2="${bottom + 4}" />`,
+        );
 
-  svg.innerHTML = svgParts.join("");
+        svg.innerHTML = svgParts.join("");
 
-  svg.querySelectorAll('rect').forEach(rect=>{
-    rect.addEventListener('mousemove', (e)=>{
-      const rectBox = svg.getBoundingClientRect();
-      tooltip.style.opacity = 1;
-      tooltip.textContent = `${rect.dataset.sex} ${rect.dataset.age}: ${fmt(parseInt(rect.dataset.val))}`;
-      tooltip.style.left = (e.clientX - rectBox.left + 12) + "px";
-      tooltip.style.top = (e.clientY - rectBox.top - 24) + "px";
-    });
-    rect.addEventListener('mouseleave', ()=>{ tooltip.style.opacity = 0; });
-  });
-}
+        svg.querySelectorAll("rect").forEach((rect) => {
+          rect.addEventListener("mousemove", (e) => {
+            const rectBox = svg.getBoundingClientRect();
+            tooltip.style.opacity = 1;
+            tooltip.textContent = `${rect.dataset.sex} ${rect.dataset.age}: ${fmt(parseInt(rect.dataset.val))}`;
+            tooltip.style.left = e.clientX - rectBox.left + 12 + "px";
+            tooltip.style.top = e.clientY - rectBox.top - 24 + "px";
+          });
+          rect.addEventListener("mouseleave", () => {
+            tooltip.style.opacity = 0;
+          });
+        });
+      }
 
-function niceCeil(v){
-  const mag = Math.pow(10, Math.floor(Math.log10(v)));
-  const norm = v / mag;
-  let n;
-  if(norm <= 1) n = 1;
-  else if(norm <= 2) n = 2;
-  else if(norm <= 2.5) n = 2.5;
-  else if(norm <= 5) n = 5;
-  else n = 10;
-  return n * mag;
-}
+      function niceCeil(v) {
+        const mag = Math.pow(10, Math.floor(Math.log10(v)));
+        const norm = v / mag;
+        let n;
+        if (norm <= 1) n = 1;
+        else if (norm <= 2) n = 2;
+        else if (norm <= 2.5) n = 2.5;
+        else if (norm <= 5) n = 5;
+        else n = 10;
+        return n * mag;
+      }
 
-render();
-</script>
-</body>
+      render();
+
+      // ---------- Seção internacional (Guatemala / Venezuela) ----------
+      const INTL_DATA = {
+        Guatemala: {
+          2010: {
+            male: {
+              "0-4": 980256,
+              "5-9": 974205,
+              "10-14": 937899,
+              "15-19": 857220,
+              "20-24": 734183,
+              "25-29": 601062,
+              "30-34": 469958,
+              "35-39": 361041,
+              "40-44": 288429,
+              "45-49": 238005,
+              "50-54": 205733,
+              "55-59": 169427,
+              "60-64": 127070,
+              "65-69": 96815,
+              "70-74": 72612,
+              "75-79": 52442,
+              "80-84": 28238,
+              "85+": 8068,
+            },
+            female: {
+              "0-4": 956052,
+              "5-9": 952018,
+              "10-14": 915712,
+              "15-19": 837050,
+              "20-24": 718048,
+              "25-29": 597028,
+              "30-34": 484077,
+              "35-39": 387262,
+              "40-44": 322718,
+              "45-49": 278344,
+              "50-54": 238005,
+              "55-59": 187580,
+              "60-64": 141189,
+              "65-69": 100849,
+              "70-74": 70595,
+              "75-79": 60510,
+              "80-84": 38323,
+              "85+": 12102,
+            },
+          },
+          2020: {
+            male: {
+              "0-4": 1011655,
+              "5-9": 1001578,
+              "10-14": 965304,
+              "15-19": 957243,
+              "20-24": 892755,
+              "25-29": 796023,
+              "30-34": 675108,
+              "35-39": 552178,
+              "40-44": 431263,
+              "45-49": 328485,
+              "50-54": 259967,
+              "55-59": 209586,
+              "60-64": 177342,
+              "65-69": 141067,
+              "70-74": 98747,
+              "75-79": 64488,
+              "80-84": 36274,
+              "85+": 14107,
+            },
+            female: {
+              "0-4": 981426,
+              "5-9": 975380,
+              "10-14": 943136,
+              "15-19": 935075,
+              "20-24": 878648,
+              "25-29": 787962,
+              "30-34": 673093,
+              "35-39": 562254,
+              "40-44": 455446,
+              "45-49": 364760,
+              "50-54": 302287,
+              "55-59": 257952,
+              "60-64": 213616,
+              "65-69": 163235,
+              "70-74": 114869,
+              "75-79": 72549,
+              "80-84": 38290,
+              "85+": 24182,
+            },
+          },
+          2025: {
+            male: {
+              "0-4": 943568,
+              "5-9": 1008086,
+              "10-14": 1000021,
+              "15-19": 959698,
+              "20-24": 941552,
+              "25-29": 877035,
+              "30-34": 780258,
+              "35-39": 659288,
+              "40-44": 536302,
+              "45-49": 415331,
+              "50-54": 312507,
+              "55-59": 241941,
+              "60-64": 191536,
+              "65-69": 155245,
+              "70-74": 116938,
+              "75-79": 72582,
+              "80-84": 40323,
+              "85+": 14113,
+            },
+            female: {
+              "0-4": 913326,
+              "5-9": 975827,
+              "10-14": 973811,
+              "15-19": 939536,
+              "20-24": 925423,
+              "25-29": 868970,
+              "30-34": 778242,
+              "35-39": 663320,
+              "40-44": 552431,
+              "45-49": 445574,
+              "50-54": 354846,
+              "55-59": 290329,
+              "60-64": 241941,
+              "65-69": 193552,
+              "70-74": 141132,
+              "75-79": 92744,
+              "80-84": 48388,
+              "85+": 22178,
+            },
+          },
+        },
+        Venezuela: {
+          2010: {
+            male: {
+              "0-4": 1493075,
+              "5-9": 1484240,
+              "10-14": 1448901,
+              "15-19": 1416507,
+              "20-24": 1331104,
+              "25-29": 1198583,
+              "30-34": 1086676,
+              "35-39": 965934,
+              "40-44": 877587,
+              "45-49": 780404,
+              "50-54": 668497,
+              "55-59": 518306,
+              "60-64": 382840,
+              "65-69": 279768,
+              "70-74": 197310,
+              "75-79": 132521,
+              "80-84": 70678,
+              "85+": 29449,
+            },
+            female: {
+              "0-4": 1419452,
+              "5-9": 1404727,
+              "10-14": 1372333,
+              "15-19": 1348774,
+              "20-24": 1304600,
+              "25-29": 1201528,
+              "30-34": 1101401,
+              "35-39": 986549,
+              "40-44": 901146,
+              "45-49": 809853,
+              "50-54": 700891,
+              "55-59": 556590,
+              "60-64": 421124,
+              "65-69": 323941,
+              "70-74": 247373,
+              "75-79": 182585,
+              "80-84": 108962,
+              "85+": 58899,
+            },
+          },
+          2020: {
+            male: {
+              "0-4": 1232469,
+              "5-9": 1397585,
+              "10-14": 1441812,
+              "15-19": 1338615,
+              "20-24": 1087993,
+              "25-29": 975950,
+              "30-34": 961208,
+              "35-39": 928775,
+              "40-44": 893393,
+              "45-49": 828526,
+              "50-54": 766608,
+              "55-59": 675204,
+              "60-64": 566110,
+              "65-69": 409840,
+              "70-74": 274210,
+              "75-79": 179858,
+              "80-84": 91403,
+              "85+": 35381,
+            },
+            female: {
+              "0-4": 1164654,
+              "5-9": 1326821,
+              "10-14": 1371048,
+              "15-19": 1247211,
+              "20-24": 1017229,
+              "25-29": 943517,
+              "30-34": 978899,
+              "35-39": 973002,
+              "40-44": 946465,
+              "45-49": 878650,
+              "50-54": 819680,
+              "55-59": 737123,
+              "60-64": 633925,
+              "65-69": 486501,
+              "70-74": 350870,
+              "75-79": 250622,
+              "80-84": 150373,
+              "85+": 82557,
+            },
+          },
+          2025: {
+            male: {
+              "0-4": 1066989,
+              "5-9": 1202573,
+              "10-14": 1385317,
+              "15-19": 1408897,
+              "20-24": 1237943,
+              "25-29": 966775,
+              "30-34": 872455,
+              "35-39": 887193,
+              "40-44": 869508,
+              "45-49": 848875,
+              "50-54": 784031,
+              "55-59": 719186,
+              "60-64": 621919,
+              "65-69": 498125,
+              "70-74": 341908,
+              "75-79": 212219,
+              "80-84": 114952,
+              "85+": 47160,
+            },
+            female: {
+              "0-4": 1013934,
+              "5-9": 1137729,
+              "10-14": 1311630,
+              "15-19": 1341105,
+              "20-24": 1164256,
+              "25-29": 910773,
+              "30-34": 857718,
+              "35-39": 913720,
+              "40-44": 922562,
+              "45-49": 910773,
+              "50-54": 845928,
+              "55-59": 786978,
+              "60-64": 701501,
+              "65-69": 589497,
+              "70-74": 439175,
+              "75-79": 297696,
+              "80-84": 185691,
+              "85+": 100215,
+            },
+          },
+        },
+      };
+      const COUNTRIES = ["Guatemala", "Venezuela"];
+      const INTL_YEARS = ["2010", "2020", "2025"];
+      let intlState = { country: "Guatemala", year: "2025" };
+
+      function renderIntl() {
+        buildSeg("countrySeg", COUNTRIES, intlState.country, (c) => {
+          intlState.country = c;
+          renderIntl();
+        });
+        buildSeg("intlYearSeg", INTL_YEARS, intlState.year, (y) => {
+          intlState.year = y;
+          renderIntl();
+        });
+
+        const d = INTL_DATA[intlState.country][intlState.year];
+        const male = AGE_ORDER.map((a) => d.male[a] || 0);
+        const female = AGE_ORDER.map((a) => d.female[a] || 0);
+        const maxVal = Math.max(...male, ...female);
+        const total =
+          male.reduce((a, b) => a + b, 0) + female.reduce((a, b) => a + b, 0);
+
+        document.getElementById("intlStageTitle").textContent =
+          intlState.country + " · " + intlState.year;
+        document.getElementById("intlStagePop").textContent = fmt(total);
+
+        drawPyramid(male, female, maxVal, "intlPyramid", "intlTooltip");
+      }
+
+      renderIntl();
+
+      // ---------- Seção de raça por região ----------
+      const RACE_DATA = {
+        Midwest: {
+          2010: {
+            "American Indian and Alaska Native": {
+              male: 197164,
+              female: 199638,
+            },
+            Asian: { male: 808093, female: 867138 },
+            "Black or African American": { male: 3262066, female: 3586680 },
+            "Native Hawaiian and Other Pacific Islander": {
+              male: 11191,
+              female: 11177,
+            },
+            "Some Other Race": { male: 922813, female: 830521 },
+            White: { male: 26860464, female: 27666914 },
+          },
+          2021: {
+            "American Indian and Alaska Native": {
+              male: 201534,
+              female: 200668,
+            },
+            Asian: { male: 1123142, female: 1179004 },
+            "Black or African American": { male: 3444824, female: 3680829 },
+            "Native Hawaiian and Other Pacific Islander": {
+              male: 18585,
+              female: 18031,
+            },
+            "Some Other Race": { male: 938476, female: 857401 },
+            White: { male: 26777669, female: 27093683 },
+          },
+        },
+        Northeast: {
+          2010: {
+            "American Indian and Alaska Native": { male: 80405, female: 80381 },
+            Asian: { male: 1596387, female: 1704087 },
+            "Black or African American": { male: 3850932, female: 4374172 },
+            "Native Hawaiian and Other Pacific Islander": {
+              male: 8253,
+              female: 8986,
+            },
+            "Some Other Race": { male: 1590920, female: 1592553 },
+            White: { male: 22113235, female: 23266888 },
+          },
+          2021: {
+            "American Indian and Alaska Native": { male: 97077, female: 91393 },
+            Asian: { male: 2069380, female: 2216289 },
+            "Black or African American": { male: 4172416, female: 4606300 },
+            "Native Hawaiian and Other Pacific Islander": {
+              male: 11189,
+              female: 12267,
+            },
+            "Some Other Race": { male: 1925025, female: 1885694 },
+            White: { male: 21551101, female: 22244937 },
+          },
+        },
+        "Pacific West": {
+          2010: {
+            "American Indian and Alaska Native": {
+              male: 370256,
+              female: 368950,
+            },
+            Asian: { male: 2968906, female: 3331831 },
+            "Black or African American": { male: 1523654, female: 1505123 },
+            "Native Hawaiian and Other Pacific Islander": {
+              male: 186767,
+              female: 183566,
+            },
+            "Some Other Race": { male: 3320553, female: 3148953 },
+            White: { male: 21400580, female: 21386267 },
+          },
+          2021: {
+            "American Indian and Alaska Native": {
+              male: 420750,
+              female: 414011,
+            },
+            Asian: { male: 3751331, female: 4150005 },
+            "Black or African American": { male: 1651550, female: 1585627 },
+            "Native Hawaiian and Other Pacific Islander": {
+              male: 224746,
+              female: 218642,
+            },
+            "Some Other Race": { male: 3828772, female: 3657116 },
+            White: { male: 21267965, female: 20977242 },
+          },
+        },
+        South: {
+          2010: {
+            "American Indian and Alaska Native": {
+              male: 581918,
+              female: 600128,
+            },
+            Asian: { male: 1376922, female: 1511806 },
+            "Black or African American": { male: 9300255, female: 10266822 },
+            "Native Hawaiian and Other Pacific Islander": {
+              male: 38780,
+              female: 38878,
+            },
+            "Some Other Race": { male: 2709812, female: 2467662 },
+            White: { male: 40408527, female: 41570450 },
+          },
+          2021: {
+            "American Indian and Alaska Native": {
+              male: 644287,
+              female: 650957,
+            },
+            Asian: { male: 2035115, female: 2230670 },
+            "Black or African American": { male: 10495169, female: 11451188 },
+            "Native Hawaiian and Other Pacific Islander": {
+              male: 54168,
+              female: 53723,
+            },
+            "Some Other Race": { male: 2724907, female: 2532921 },
+            White: { male: 41932545, female: 42667594 },
+          },
+        },
+      };
+      const RACE_ORDER = [
+        "White",
+        "Black or African American",
+        "Asian",
+        "American Indian and Alaska Native",
+        "Native Hawaiian and Other Pacific Islander",
+        "Some Other Race",
+      ];
+      const RACE_LABEL_PT = {
+        White: "Branca",
+        "Black or African American": "Negra / Afro-americana",
+        Asian: "Asiática",
+        "American Indian and Alaska Native":
+          "Indígena Americana / Nativa do Alasca",
+        "Native Hawaiian and Other Pacific Islander":
+          "Havaiana Nativa / Ilhas do Pacífico",
+        "Some Other Race": "Outra raça",
+      };
+      const RACE_COLOR = [
+        "#3D4F82",
+        "#9C3B34",
+        "#B8743A",
+        "#5B6478",
+        "#6E8B5A",
+        "#8B6BA8",
+      ];
+      const RACE_YEARS = ["2010", "2021"];
+      let raceState = { region: "Midwest", year: "2021" };
+
+      function renderRace() {
+        buildSeg(
+          "raceRegionSeg",
+          REGIONS,
+          raceState.region,
+          (r) => {
+            raceState.region = r;
+            renderRace();
+          },
+          REGION_LABEL_PT,
+        );
+        buildSeg("raceYearSeg", RACE_YEARS, raceState.year, (y) => {
+          raceState.year = y;
+          renderRace();
+        });
+
+        const d = RACE_DATA[raceState.region][raceState.year];
+        const values = RACE_ORDER.map((r) =>
+          d[r] ? d[r].male + d[r].female : 0,
+        );
+        const total = values.reduce((a, b) => a + b, 0);
+
+        document.getElementById("raceStageTitle").textContent =
+          REGION_LABEL_PT[raceState.region] + " · " + raceState.year;
+        document.getElementById("raceStagePop").textContent = fmt(total);
+
+        drawRaceChart(values, total);
+      }
+
+      function drawRaceChart(values, total) {
+        const svg = document.getElementById("raceChart");
+        const tooltip = document.getElementById("raceTooltip");
+        const W = 760,
+          H = 420;
+        const leftLabelW = 230;
+        const rightPad = 90;
+        const barAreaW = W - leftLabelW - rightPad;
+        const top = 20,
+          bottom = H - 20;
+        const rowH = (bottom - top) / RACE_ORDER.length;
+        const barH = rowH * 0.55;
+        const maxVal = Math.max(...values);
+
+        let parts = [];
+        RACE_ORDER.forEach((race, i) => {
+          const y = top + i * rowH + (rowH - barH) / 2;
+          const val = values[i];
+          const w = maxVal > 0 ? (val / maxVal) * barAreaW : 0;
+          const pct = total > 0 ? ((100 * val) / total).toFixed(1) : "0.0";
+
+          parts.push(
+            `<text class="age-label" x="${leftLabelW - 12}" y="${y + barH / 2 + 4}" text-anchor="end" style="font-weight:600;">${RACE_LABEL_PT[race]}</text>`,
+          );
+          parts.push(
+            `<rect x="${leftLabelW}" y="${y}" width="${w}" height="${barH}" rx="2" fill="${RACE_COLOR[i]}" data-race="${RACE_LABEL_PT[race]}" data-val="${val}" data-pct="${pct}"/>`,
+          );
+          parts.push(
+            `<text class="axis-label" x="${leftLabelW + w + 8}" y="${y + barH / 2 + 4}" text-anchor="start">${fmt(val)} (${pct}%)</text>`,
+          );
+        });
+
+        svg.innerHTML = parts.join("");
+        svg.querySelectorAll("rect").forEach((rect) => {
+          rect.addEventListener("mousemove", (e) => {
+            const box = svg.getBoundingClientRect();
+            tooltip.style.opacity = 1;
+            tooltip.textContent = `${rect.dataset.race}: ${fmt(parseInt(rect.dataset.val))} (${rect.dataset.pct}%)`;
+            tooltip.style.left = e.clientX - box.left + 12 + "px";
+            tooltip.style.top = e.clientY - box.top - 24 + "px";
+          });
+          rect.addEventListener("mouseleave", () => {
+            tooltip.style.opacity = 0;
+          });
+        });
+      }
+
+      renderRace();
+    </script>
+  </body>
 </html>
